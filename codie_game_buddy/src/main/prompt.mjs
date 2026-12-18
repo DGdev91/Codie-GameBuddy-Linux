@@ -2,7 +2,7 @@ import { playFocus } from './angles.mjs';
 import { wornPhrases } from './worn.mjs';
 
 // The language Codie speaks in, per game_buddy's resolved locale (i18n.mjs).
-const LANGUAGE = { en: 'English', 'zh-CN': 'Simplified Chinese' };
+const LANGUAGE = { en: 'English', 'zh-CN': 'Simplified Chinese', ja: 'Japanese' };
 
 // What a guide tip is about, per genre (genre.mjs).
 const GENRE_TIP = {
@@ -139,7 +139,9 @@ export function commentaryPrompt(gameName, locale = 'en', background = null, onS
   });
   task.splice(1, 0, locale === 'zh-CN'
     ? 'Use at most 25 Chinese characters, including any form of address. Put the point first; no preamble, recap or second point.'
-    : 'Use at most 15 words, including any form of address. Put the point first; no preamble, recap or second point.');
+    : locale === 'ja'
+      ? 'Use at most 40 Japanese characters, including any form of address. Put the point first; no preamble, recap or second point.'
+      : 'Use at most 15 words, including any form of address. Put the point first; no preamble, recap or second point.');
   const blocks = [
     ['Situation', [[
       `The user is playing ${gameName}, and you are watching alongside them.`,

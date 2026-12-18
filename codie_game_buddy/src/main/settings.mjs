@@ -77,13 +77,20 @@ function normalizeAllowList(v) {
     const genre = genreOf(g?.genre);
     const guideWiki = wikiUrlOf(g?.guideWiki);
     const persona = personaOf(g?.persona);
-    const key = `${process.toLowerCase()}\n${name.toLowerCase()}`;
-    if (!EXE_NAME.test(process) || !name || name.length > MAX_NAME || seen.has(key)) return undefined;
+    let windowTarget;
+    if (g?.windowTarget !== undefined) {
+      const target = g.windowTarget;
+      if (!target || typeof target.title !== 'string' || !target.title.trim() || target.title.length > 4096
+        || (target.path !== undefined && (typeof target.path !== 'string' || !target.path || target.path.length > 32768))) return undefined;
+      windowTarget = { title: target.title, ...(target.path ? { path: target.path } : {}) };
+    }
+    const key = windowTarget ? `window:${JSON.stringify(windowTarget)}` : `${process.toLowerCase()}\n${name.toLowerCase()}`;
+    if ((!windowTarget && !EXE_NAME.test(process)) || (process && !EXE_NAME.test(process)) || !name || name.length > MAX_NAME || seen.has(key)) return undefined;
     if (genre === undefined || guideWiki === undefined || persona === undefined) return undefined;
     if (g.off !== undefined && typeof g.off !== 'boolean') return undefined;
     if (g.readCounters !== undefined && typeof g.readCounters !== 'boolean') return undefined;
     seen.add(key);
-    out.push({ process, name, ...(genre ? { genre } : {}), ...(guideWiki ? { guideWiki } : {}), ...(persona ? { persona } : {}), ...(g.readCounters !== undefined ? { readCounters: g.readCounters } : {}), ...(g.off ? { off: true } : {}) });
+    out.push({ ...(process ? { process } : {}), name, ...(windowTarget ? { windowTarget } : {}), ...(genre ? { genre } : {}), ...(guideWiki ? { guideWiki } : {}), ...(persona ? { persona } : {}), ...(g.readCounters !== undefined ? { readCounters: g.readCounters } : {}), ...(g.off ? { off: true } : {}) });
   }
   return out;
 }

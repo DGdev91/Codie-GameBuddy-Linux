@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { hamming } from './dhash.mjs';
+import { sameTarget } from './window-picker.mjs';
 
 // When commentary sends a frame (spec §4.1 steps 1 and 3).
 
@@ -7,9 +8,15 @@ import { hamming } from './dhash.mjs';
 // Several games may share a program (a browser, a launcher): the one that is
 // not switched off is the game that program is showing.
 export function matchAllowList(win, allowList) {
+  const targets = allowList.filter(g => g.windowTarget && sameTarget(win, g.windowTarget));
+  if (targets.length) {
+    const game = targets.find(g => !g.off);
+    if (!game || (win.matchingWindows ?? [win]).filter(w => sameTarget(w, game.windowTarget)).length !== 1) return null;
+    return game;
+  }
   const exe = path.win32.basename(win?.path ?? '').toLowerCase();
   if (!exe) return null;
-  return allowList.find(g => !g.off && g.process.toLowerCase() === exe) ?? null;
+  return allowList.find(g => !g.windowTarget && !g.off && g.process?.toLowerCase() === exe) ?? null;
 }
 
 // `last`: how the last turn went: 'sent', 'silent' (sent, but Codie said

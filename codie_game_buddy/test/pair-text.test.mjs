@@ -8,8 +8,8 @@ import { pairText } from '../src/shared/pair-text.mjs';
 const CODES = [...Object.values(PAIR), 'INVALID_CODE', 'PAIRING_CODE_EXPIRED', 'PAIRING_CODE_USED', 'PAIRING_SOURCE_MISMATCH',
   'PAIRING_REQUEST_RATE_LIMITED', 'PAIRING_SOURCE_NOT_ALLOWED', 'PAIRING_SESSION_CREATE_FAILED', 'LOCAL_SECRET_INIT_FAILED'];
 
-test('every pairing code codie-host answers has words in both languages', () => {
-  for (const locale of ['en', 'zh-CN']) {
+test('every pairing code codie-host answers has words in all three languages', () => {
+  for (const locale of ['en', 'zh-CN', 'ja']) {
     const t = translatorFor(locale);
     for (const code of CODES) {
       const said = pairText(t, { ok: false, code, deviceName: 'Desk' });

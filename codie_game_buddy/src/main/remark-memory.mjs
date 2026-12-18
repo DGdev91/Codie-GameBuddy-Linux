@@ -2,7 +2,7 @@
 // Keep games separate and retain older observations after the last-five window.
 export function createRemarkMemory({ maxGames = 20, maxRemarks = 30, maxChars = 3000 } = {}) {
   const games = new Map();
-  const keyOf = game => game ? `${game.process.toLowerCase()}\n${game.name.toLowerCase()}` : null;
+  const keyOf = game => game ? `${game.windowTarget ? JSON.stringify(game.windowTarget) : game.process?.toLowerCase()}\n${game.name.toLowerCase()}` : null;
   return {
     get(game) { return [...(games.get(keyOf(game)) ?? [])]; },
     add(game, text) {

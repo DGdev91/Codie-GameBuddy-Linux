@@ -2,6 +2,7 @@ import path from 'node:path';
 import { app, globalShortcut, net } from 'electron';
 import electronUpdater from 'electron-updater';
 import * as capture from './capture.mjs';
+import { createWindowPicker } from './window-picker.mjs';
 import { createCommentary } from './commentary.mjs';
 import { createContextFeed, PUSH_MS } from './context-feed.mjs';
 import { stopDaemon } from './daemon-stop.mjs';
@@ -101,9 +102,11 @@ if (!app.requestSingleInstanceLock()) {
   const guides = createGuides({ gameInfo, guideWikis, guideNotes, log });
   const ocr = createOcr({ log });
   const screenTerms = createScreenTerms({ termInfo, log });
-  const commentary = createCommentary({ capture, host, lock, settings: () => settings, locale: () => locale, gameInfo, ocr, screenTerms, guides, log, onStatus: report });
+  const windowPicker = createWindowPicker({ capture, games: () => settings.allowList });
+  const gameCapture = { ...capture, foreground: () => windowPicker.foreground() };
+  const commentary = createCommentary({ capture: gameCapture, host, lock, settings: () => settings, locale: () => locale, gameInfo, ocr, screenTerms, guides, log, onStatus: report });
 
-  const contextFeed = createContextFeed({ capture, host, settings: () => settings, locale: () => locale, gameInfo, log });
+  const contextFeed = createContextFeed({ capture: gameCapture, host, settings: () => settings, locale: () => locale, gameInfo, log });
 
   // The settings window's games (saved or not), each with its guide wiki
   // state; asking starts the lookups.
@@ -215,6 +218,7 @@ if (!app.requestSingleInstanceLock()) {
         return { ...r, hotkeyError, strings: MESSAGES[locale] };
       },
       listGames,
+      windowPicker,
       gameGuides,
       host,
     });
@@ -242,6 +246,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('window-all-closed', () => {}); // the tray keeps running
   let closing = false;
   app.on('before-quit', event => {
+    if (event.defaultPrevented) return; // settings are still being saved or the user cancelled
     if (closing) return;
     event.preventDefault();
     closing = true;

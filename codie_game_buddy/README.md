@@ -2,7 +2,7 @@
 
 A Windows tray app that keeps you company through a Codie device: while a game on your list is in front, Codie looks at it now and then and says a line or two in its own voice. Press the hotkey (default `Ctrl+Alt+G`) to make it look right away.
 
-Design: [docs/specs/2026-10-29-game-buddy-design.md](docs/specs/2026-10-29-game-buddy-design.md). User guide (English / Simplified Chinese, Markdown and PDF): [docs/user-guide/](docs/user-guide/).
+Design: [docs/specs/2026-10-29-game-buddy-design.md](docs/specs/2026-10-29-game-buddy-design.md). User guides (Markdown): [English](docs/user-guide/codie-game-buddy-user-guide.md) / [简体中文](docs/user-guide/codie-game-buddy-user-guide.zh-CN.md) / [日本語](docs/user-guide/codie-game-buddy-user-guide.ja.md).
 
 ## Requirements
 
@@ -26,7 +26,9 @@ ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ node node_modules/electr
 First run:
 
 1. The settings window opens and the tray icon is yellow. In **Codie device**, scan, pick your Codie, and type the 6-digit code shown on its screen. Typing the code also approves game_buddy (hosting tools, image chat turns, pairing), so pair here even if this computer paired the Codie before. The tray turns green. (`node ../codie_host/bin/codie.mjs clients approve game-buddy` approves it without pairing.)
-2. In **Games**, add your games (pick a running one, or type its exe name), then **Save**.
+2. In **Games**, click **Choose game window**, select a thumbnail, check the fresh capture, enter the game's name, and click **Add this window**. Alternatively, click **Bind current window in 5s**, switch to the game, and confirm the resulting preview. Changes save automatically. The running-program dropdown and manual exe entry remain available.
+
+Window selection lists each capturable window separately, including windows whose executable path cannot be read. New window bindings match the exact title and, when available, the full executable path. Different titles in the same program can stay enabled together. If a title changes, select the window again; duplicate matching titles pause automatic capture until resolved. Preview images stay on this computer. Old entries added by executable still match the entire program. This release supports Windows; SteamOS / Steam Deck Gaming Mode support is not included.
 
 Play: with an allowed game in front, Codie comments when the scene changes and the cooldown has passed. Switching to another program pauses it. The tray menu turns commentary off; **Settings…** (or double-clicking the tray icon) reopens the settings window.
 
@@ -36,7 +38,7 @@ Guide tips (on by default, spec §4.1.4): game_buddy also finds the game's guide
 
 When the wiki lists the game's characters and places, game_buddy also reads the text on each frame with Windows' built-in OCR (the OCR language of the app's language must be installed in Windows) and tells Codie who or what the names on screen are. The screen text stays on your computer; only the page names of matched characters go to the wiki, cached in `game-terms.json`.
 
-Games in exclusive full-screen mode may capture as a black frame; use borderless or windowed mode.
+If a window capture is missing or black, Game Buddy tries a display capture cropped to the foreground game's client area. Games without window thumbnails also appear in the picker. For a failed background preview, use **Bind current window in 5s** and switch to the game. The fallback requires the game to fit entirely on one monitor; moving, resizing or switching windows during capture drops that frame. Visible overlays within the game area can appear in this fallback. Protected content and some exclusive full-screen games may still be unavailable; try borderless or windowed mode. Oversized JPEGs are also reduced in resolution to fit the upload limit.
 
 If no codie-agentd is running, game_buddy starts one with its own Electron binary in Node mode, and the daemon keeps running after the app quits (Claude Code and Codex sessions share it). Stop it (`node ../codie_host/bin/codie.mjs stop`) before reinstalling or upgrading Electron here, or the locked `electron.exe` fails the install.
 
@@ -101,3 +103,5 @@ waiting for a scene change/cooldown, or paused. The corner dot independently
 shows connection state (green ready, yellow pairing, grey offline/connecting).
 The active icon includes generation time because the device call does not
 expose a separate playback-start event to Game Buddy.
+
+Settings save automatically: switches and language choices immediately; text and numbers shortly after typing stops. The footer shows errors and a retry action when needed.

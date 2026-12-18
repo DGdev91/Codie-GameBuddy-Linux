@@ -26,5 +26,13 @@ Run before calling commentary done. Needs a paired Codie device (firmware with c
 
 Results:
 
+Capture compatibility checks (record game, GPU, Windows version, monitor scaling and display mode):
+
+- Verify a game in windowed, borderless and exclusive full-screen modes. If its window thumbnail is black or missing, use **Bind current window in 5s**, switch to it, and check that the preview contains only the game's client area.
+- Repeat on a secondary monitor with different scaling and a negative desktop origin. Keep the game entirely within one monitor.
+- Alt-Tab, move or resize the game during fallback capture: no frame from the other window should be uploaded. A minimized, off-screen or spanning window must not produce a desktop fallback.
+- Test a dark scene and a black loading screen. Black frames should retry without producing a comment; visible dark scenes should remain capturable.
+- Note that visible overlays inside the game area are part of display fallback. Protected content may remain black; do not record it as supported without a successful game preview.
+
 | Date | Firmware | Game | Failed rows | Notes |
 |---|---|---|---|---|

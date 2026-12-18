@@ -44,6 +44,15 @@ test('a frame is sent to one Windows PowerShell helper as "<id> <language> <base
   assert.match(state.written[1], /^2 en-US /);
 });
 
+test('Japanese screen text uses the Japanese Windows OCR language', async () => {
+  const { ocr, state, reply } = setup();
+  const pending = ocr.read(IMAGE, 'ja');
+  assert.match(state.written[0], /^1 ja-JP /);
+  reply({ id: 1, lines: ['冒険者'] });
+  assert.deepEqual(await pending, ['冒険者']);
+  ocr.stop();
+});
+
 test('an OCR error gives no lines and is logged once', async () => {
   const { ocr, state, reply } = setup();
   const first = ocr.read(IMAGE, 'en');

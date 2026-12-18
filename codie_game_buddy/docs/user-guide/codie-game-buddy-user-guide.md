@@ -1,249 +1,291 @@
 # Codie Game Buddy User Guide
 
-> Codie keeps you company while you play: while a game on your list is in front, Codie takes a look now and then and says a line or two in its own voice. Press the hotkey to have it comment right away.
+Let Codie keep you company while you play. It watches your current game, offers a brief comment, tip, or word of encouragement, and can use recent game images when you ask it a question.
 
-**Contents**
+This guide covers **0.1.21**, updated on **2026-11-21**. Older installers may behave differently; follow the controls available in your installed version. Screenshots show the English interface. Adventure Demo is a fictional example, not a detected running game.
 
-1. Introduction
-2. Install
-3. First-time setup
-4. Play
-5. The tray icon
-6. Settings
-7. Game background, on-screen names and guide tips
-8. Privacy
-9. Update and uninstall
-10. Troubleshooting
+Other languages: [简体中文](codie-game-buddy-user-guide.zh-CN.md) · [日本語](codie-game-buddy-user-guide.ja.md)
 
----
+**Automatic saving:** switches and language choices save immediately. Text, numbers, and character descriptions save about 350 ms after typing stops. The footer shows progress and offers Retry saving on failure. Closing Settings or quitting first flushes pending edits; if saving still fails, keep editing or confirm that you want to discard the unsaved changes.
 
-## 1. Introduction
+## Contents
 
-### 1.1 What it does
+- [1. Before you start](#1-before-you-start)
+- [2. Install and launch](#2-install-and-launch)
+- [3. First-time setup](#3-first-time-setup)
+- [4. Everyday use](#4-everyday-use)
+- [5. Games and characters](#5-games-and-characters)
+- [6. Commentary and advanced options](#6-commentary-and-advanced-options)
+- [7. Understand the status](#7-understand-the-status)
+- [8. Background information and guide tips](#8-background-information-and-guide-tips)
+- [9. How images and data are used](#9-how-images-and-data-are-used)
+- [10. Update and uninstall](#10-update-and-uninstall)
+- [11. Troubleshooting](#11-troubleshooting)
 
-- While you play a game on your **game list**, Codie takes a look after the scene clearly changes and says a sentence or two about what just happened: a joke, a cheer or a remark.
-- Press the hotkey (**Ctrl+Alt+G** by default) and Codie comments right away.
-- Switch to another program and commentary pauses; switch back to the game and it carries on.
-- It looks up the game's background (world, story, characters) so Codie can talk about the game itself, not only the screen (see section 7).
-- When a boss, unit or card from the game's wiki is on screen, Codie can pass on a tip from that wiki (see section 7).
+## 1. Before you start
 
-Codie Game Buddy stays in the tray at the bottom right of the taskbar, out of your way.
+| Item | Requirement |
+|---|---|
+| Computer | Windows 10 or 11, 64-bit |
+| Codie | Firmware 1.6.0 or later, signed in and able to hold a normal conversation |
+| Network | Computer and Codie on the same local network, able to reach each other; background searches, guide lookups, and cloud image processing also need their respective network connections |
+| Game display mode | Borderless window or windowed mode recommended; exclusive full-screen capture may be black |
+| Installer | `CodieGameBuddySetup-<version>.exe` |
 
-### 1.2 Requirements
+The installer includes the runtime. You do not need to install Node.js, Claude Code, or Codex. Your computer, Game Buddy, and Codie must remain running.
 
-- Windows 10 or Windows 11 (64-bit).
-- A Codie, updated to the latest version, on the same Wi-Fi as the computer.
-- Games running in **borderless window** or **windowed** mode. In exclusive full-screen mode the capture may come out black.
+## 2. Install and launch
 
----
+1. Run the Game Buddy installer and complete installation.
+2. Open **Codie Game Buddy** from the desktop or Start menu.
+3. On first launch, Settings opens automatically. After setup, the app may start directly in the system tray at the bottom right of the taskbar.
+4. If Windows asks about network access, allow the app to communicate on your trusted local network.
 
-## 2. Install
+If Windows displays a security warning, first verify that the installer came from a trusted source. The current installer is not code-signed.
 
-1. Get the installer `CodieGameBuddySetup-<version>.exe` and double-click it.
-2. If Windows shows "**Windows protected your PC**", click "**More info**", then "**Run anyway**".
-3. The install finishes on its own, with no options to choose. It puts a **Codie Game Buddy** icon on the desktop and in the Start menu, and opens the app.
-4. On first run, Windows Firewall asks whether to allow Codie Game Buddy on the network. Click "**Allow**", or it can't find Codie.
+**Open Settings:** double-click the Game Buddy tray icon, or right-click it and choose **Settings…**. You may need to expand the taskbar's **^** area to find it.
 
-Codie Game Buddy does not start with Windows. Open it from the desktop or the Start menu when you want it.
-
----
+**Close or quit:** closing Settings leaves the app running in the tray. Choose **Quit** from the tray menu to exit completely. The app does not start with Windows by default.
 
 ## 3. First-time setup
 
-The first time you open it, the settings window opens and the tray icon is yellow:
-
-![The settings window on first run](images/settings-first-run.en.png)
-
-*Figure: the settings window on first run*
-
 ### 3.1 Pair Codie
 
-1. Under "**Codie device**", click "**Scan for devices**".
-2. The Codies on this network are listed. Click "**Pair**" next to yours.
-3. A **6-digit code** appears on Codie's screen. Type it into "Code on the device screen" and click "**Pair**".
-4. When you see "Codie is ready." and the tray icon turns green, you're paired.
+1. Make sure Codie is switched on and on the same local network as your computer.
+2. In Settings, find **Codie device** and click **Scan for devices**.
+3. Find your device by its **IP address**, then click **Pair** beside it. The scan list shows IP addresses only, without device names, serial numbers, or pairing status labels.
+4. Enter the **6-digit code** shown on Codie's screen and click **Pair**.
+5. Confirm that the interface reports Codie is ready.
 
-> 💡 Even if this computer already paired the Codie with the Codie plugin for Claude Code / Codex, pair it here once more so Codie Game Buddy can use it.
->
-> To give up midway, click "**Cancel**". If it says Codie needs an update, update Codie to the latest version, then pair again.
+Even if you have already paired this computer through the Claude Code or Codex plugin, pair it inside Game Buddy as well to authorize this app to use the device.
 
-### 3.2 Add your games
+If the code has expired, has already been used, or is incorrect, click **Pair** again to request a new one. Update Codie if its firmware is too old. If the device is not signed in, sign in on Codie before trying again.
 
-Codie only comments on games on your **game list**.
+### 3.2 Add a game
 
-1. Start the game first.
-2. Under "**Games**", click "**Refresh**", pick your game from the drop-down list, and click "**Add**".
-3. Click "**Save**" at the bottom right.
+**Choose a game window (recommended):**
 
-If your game isn't in the drop-down list, or the name shown isn't the game's name, add it by hand under "**Advanced options**": type the game's program file (such as `Hades.exe`; Task Manager's "Details" tab shows it) and the game's name, click "**Add**", then "**Save**".
+1. Start your game in windowed or borderless mode.
+2. Click **Choose game window** under **Games**. Each capturable window has its own thumbnail, including multiple windows from one program.
+3. Select the window and check the fresh capture. If it is black, restore the window or change its display mode and try again.
+4. Enter the game's official name, then click **Add this window**. The entry saves automatically.
 
-> 💡 Use the game's proper title as its name. Codie Game Buddy looks up the game's background by that name (see section 7).
+You can also click **Bind current window in 5s**, switch to your game within five seconds, and confirm the preview when Settings returns. **Cancel** stops the countdown. Nothing is added until you confirm. Preview images stay on this computer.
 
-To drop a game, click "**Remove**" next to it, then "**Save**".
+New bindings match the exact window title and, when readable, the full executable path. Select the window again if its title changes. Close duplicate windows with identical titles before binding; ambiguous matches pause automatic capture. Windows without readable executable paths can also be selected.
 
----
+**Choose a running program (legacy matching):**
 
-## 4. Play
+1. Start your game.
+2. In Settings, find **Games** and click **Refresh**.
+3. Select the game from the list and click **Add**.
+4. Check that its switch is on, wait for automatic saving to finish.
 
-Once set up, just play:
+**Add it manually:**
 
-- When the game window is in front, the scene has clearly changed since the last comment, and enough time has passed since then (60 seconds by default), Codie says a sentence or two.
-- If the scene barely changes (say, a menu or pause screen), Codie stays quiet.
-- Switch to a browser or any other program and commentary pauses.
+1. Expand **Advanced options**.
+2. Under **Add a game by its program file**, enter the executable name, such as `Hades.exe`, and the game's name.
+3. Click **Add**; the entry saves automatically.
 
-**Hotkey**: press **Ctrl+Alt+G** and Codie comments on whatever window is in front, right away. The hotkey ignores the commentary switch, the game list and the waiting time. If Codie is still speaking its last comment, it waits until it's done.
+You can find the executable name in Task Manager's **Details** tab. Use the process that actually displays the game, rather than a launcher that only starts it. Use the game's official name where possible to help background and guide searches.
 
-**Chatty mode**: turn on "Chatty mode" in Settings (or in the tray menu) and Codie keeps talking: as soon as it finishes a remark, it takes another look and says the next one, whether the scene changed or not, without waiting the 60 seconds. There is a pause of about ten seconds between remarks while Codie looks at the screen and thinks. In chatty mode Codie never cuts in on your chats with it, whatever the don't-interrupt switch says; a few seconds after you are done talking, it picks up again. Each remark is one cloud image request, so chatty mode uses a lot more than usual.
+### 3.3 Check that it works
 
-**Not interrupting your chats with Codie**: by default, if you are talking to Codie or Codie is speaking, that comment is skipped and the next one waits for the next interval. To let comments cut in, turn off "Don't interrupt me while I'm talking to Codie" under "Advanced options".
+1. Bring an added game to the foreground.
+2. Make sure **Let Codie comment on my games** is enabled.
+3. Press **Ctrl+Alt+G** and look for the Windows notification acknowledging the request.
+4. Wait for Codie to generate and speak a response. Initial preparation or a slow network may take longer.
 
-Codie also doesn't comment while its screen is off or it shows its standby screen.
+A spoken response related to the screen confirms the basic setup. If nothing happens, check the status and **Last error** at the top of Settings, then use section 11.
 
----
+## 4. Everyday use
 
-## 5. The tray icon
+### 4.1 Automatic commentary
 
-Codie Game Buddy's icon is a small colored square in the notification area at the bottom right of the taskbar. If you don't see it, click "**^**" on the taskbar; you can drag it onto the taskbar to keep it visible.
+In normal mode, Game Buddy requests a comment when:
 
-| Color | Shown on hover | Meaning |
+- Commentary is enabled.
+- The foreground program matches an enabled entry in your game list.
+- The commentary interval has elapsed and the scene has changed enough. The first observation does not need a previous scene change.
+- Codie can accept the request.
+
+By default, it checks for scene changes every **3 seconds** and waits at least **60 seconds** between automatic comments. This is not a promise to speak once a minute: Codie may stay quiet when the scene is unchanged, the device is busy, or there is nothing useful to add.
+
+Switching to a program that is not enabled pauses automatic commentary. Switching back resumes the checks. For a quiet break, turn off **Commentary** in the tray menu.
+
+### 4.2 Ask for a comment with the hotkey
+
+The default hotkey is **Ctrl+Alt+G**. It is an explicit request to capture the current foreground window, regardless of the automatic commentary switch, game list, scene-change threshold, or commentary interval.
+
+- Windows acknowledges the request with a notification.
+- If another comment is still being handled, the request waits and captures a fresh image when its turn arrives.
+- Repeated key presses while it is waiting do not add more requests.
+- Switching foreground windows while it waits cancels the request. Return to the intended window and press again.
+- A hotkey request may interrupt a conversation. Whether Codie accepts it still depends on the device's current state.
+
+### 4.3 Talk to Codie while you play
+
+When commentary is enabled and an enabled game is in front, Game Buddy also supplies recent game images for your voice conversations. You can ask, for example:
+
+- “What should I pay attention to right now?”
+- “What just happened on screen?”
+- “Do you see any clues here?”
+
+Image refreshes target an interval of about **1 second**. Capture and network delays can make it longer; this is not guaranteed live synchronization. When you switch away, disable commentary, or quit, the app requests removal of the game context. If Codie cannot be reached, the old context expires after approximately **20 seconds** without a refresh.
+
+### 4.4 Chatty mode
+
+With **Chatty mode** enabled, Codie tries to observe and speak again soon after a completed spoken comment, without waiting for the normal scene-change condition or commentary interval.
+
+It still gives way to your conversations with Codie. Empty responses, failed requests, or a busy device can introduce pauses, so this is not continuous speech without gaps. Each comment normally involves cloud image processing and uses more requests than normal mode.
+
+## 5. Games and characters
+
+![Game controls: enable a game, choose its type, and optionally provide a guide wiki](images/current-game-management.en.png)
+
+### 5.1 Enable, disable, or remove a game
+
+The switch beside each game controls automatic commentary for it. Turn it off to keep the configuration for later, or click **Remove** to delete the entry. Changes save automatically.
+
+Games added with **Choose game window** can share one executable and stay enabled together if their window titles differ. A browser tab change that changes the title pauses matching; select the game window again to update the binding. Entries added with the running-program dropdown or manually still match by executable, with one active entry per program. Disable those entries or commentary when leaving the game page.
+
+### 5.2 Type and guide wiki
+
+**Type** offers Automatic, Action, Strategy, Role-playing, Shooter, MOBA, Card, and Other. Automatic uses the retrieved game background to infer a genre. Choose a type yourself if the result is wrong.
+
+Leave **Guide wiki address** blank to let the app search. If it cannot find a wiki, enter an HTTPS page address from the game's guide wiki and save. Providing an address does not guarantee that the site is supported or reachable.
+
+### 5.3 Character
+
+Expand **Character** under a game and describe how Codie should accompany you. For example:
+
+> Be a relaxed, friendly adventure companion. Point out new clues, briefly celebrate victories, avoid repeated praise, and do not reveal future story events.
+
+Keep the description within **600 characters** if possible. Longer descriptions show a warning but can still be saved, up to a hard limit of **4,000 characters**. Leave it blank to use Codie's usual character style.
+
+The description applies to commentary for that game and voice replies while the game's context is active. It directs expression and personality; it does not select a different audio voice, and the model may not follow every instruction perfectly.
+
+![Example character description for an encouraging adventure companion](images/current-character.en.png)
+
+## 6. Commentary and advanced options
+
+Changes in Settings save and take effect automatically. **Commentary** and **Chatty mode** toggles in the tray menu take effect immediately.
+
+### 6.1 Commentary options
+
+| Setting | Default | Purpose |
 |---|---|---|
-| Green | Codie is watching your games | All good |
-| Green | Commentary is off | Connected to Codie, but commentary is switched off |
-| Yellow | Pair your Codie in Settings to finish setup / No Codie paired | Pair in Settings (see 3.1) |
-| Grey | Connecting… | Just started, connecting |
-| Grey | Codie is offline | Can't reach Codie (see section 10) |
+| Let Codie comment on my games | On | Controls automatic commentary and game context for voice conversations; does not disable the hotkey |
+| Chatty mode | Off | Requests more frequent consecutive comments without requiring scene changes |
+| Fast commentary | On | Skips the separate number-reading request; focuses on actions and broad trends rather than exact resource amounts |
+| Guide tips | On | Tries to offer short tips based on wiki material and names recognized on screen |
+| Language | Follow Windows | Selects the interface, commentary, and lookup language; English, Simplified Chinese, and Japanese can also be selected explicitly |
 
-**Right-click menu**:
+**Fast commentary and Read the numbers first:**
 
-- **Commentary**: checked means on; uncheck to turn it off. Takes effect at once, no need to save.
-- **Chatty mode**: checked means on (see section 4). Takes effect at once, no need to save.
-- **Settings…**: opens the settings window. Double-clicking the tray icon does the same.
-- **Check for updates (version …)**: shows the version you have and checks for a newer one now. While it works, it reads "Checking for updates…" or "Downloading update …"; once a new version is downloaded it becomes "**Restart to update to …**" (see 9.1).
-- **Quit**: closes Codie Game Buddy.
+When Fast commentary is on, the per-game **Read the numbers first** option is skipped. Turn Fast commentary off to let each game's setting decide whether resource amounts are read before a remark. Number reading defaults on for Strategy games and off for other types; you can override it.
 
-Closing the settings window doesn't quit the app; it keeps running in the tray.
+Reading numbers adds a model request and usually increases response time and usage. It can help when discussing food, wood, gold, or similar resource counters, but recognition is not guaranteed to be correct.
 
----
-
-## 6. Settings
-
-Changes take effect only after you click "**Save**" at the bottom right.
-
-### 6.1 Basic settings
-
-| Setting | What it does |
-|---|---|
-| Let Codie comment on my games | The commentary switch; the same switch as "Commentary" in the tray menu |
-| Chatty mode | Codie keeps talking, one remark right after another (see section 4); the same switch as "Chatty mode" in the tray menu |
-| Guide tips | When a boss, unit, card or other name from the game's wiki is on screen, Codie may pass on a tip about it (see section 7). On by default |
-| Read the numbers first | Before each remark Codie first reads the resources on screen (food, wood, gold and the like), so it does not call one by another's name. Each remark then takes two requests to the model your Codie uses: about two seconds longer and about twice the model cost. On by default; turn it off if Codie rarely talks about numbers in your games |
-| The switch in front of each game | Whether Codie comments on that game. Games you watch or play in the same program (for example several games in the browser) all stay on the list; only one of them is on at a time, and switching one on, or adding a game, switches the others of that program off |
-| Character (under each game) | Click "Character" under the game to open the field; the heading shows whether one is set. A character for Codie to play while it comments on that game, in your own words, e.g. "Play Paimon: call yourself Paimon and call the player Traveler". Keep it within 600 characters if you can: the field counts them and turns amber past that, but saves a longer one all the same (up to 4,000). Leave it empty for Codie as it is. It only changes how Codie words its game remarks: the voice stays Codie's, and talking to Codie otherwise is unaffected |
-| Hotkey hint | Shows the current hotkey |
-| Language | Follow Windows / English / 简体中文. Sets the app's language, **the language Codie comments in**, and where game backgrounds are looked up (see section 7) |
+![Commentary options, including Chatty mode, Fast commentary, Guide tips, and Language](images/current-commentary.en.png)
 
 ### 6.2 Advanced options
 
-Click "**Advanced options**" to open them:
-
-![The settings window with advanced options open](images/settings-advanced.en.png)
-
-*Figure: advanced options open, with one game added*
-
-| Setting | Default | What it does |
+| Setting | Default | Range and behavior |
 |---|---|---|
-| Don't interrupt me while I'm talking to Codie | On | See section 4 |
-| Check the screen for changes every … seconds | 3 seconds | 1–30 seconds. Checked on this PC only; nothing is sent |
-| Wait at least … seconds between comments | 60 seconds | 15–600 seconds. Raise it if Codie talks too much |
-| Scene change needed | 12 | 1–64. The higher it is, the bigger the change Codie waits for |
-| Hotkey | Ctrl+Alt+G | Written like `Ctrl+Alt+G` or `Ctrl+Shift+F9`. If saving says it's used by another program, pick another |
-| Add a game by its program file | — | See 3.2 |
+| Don't interrupt me while I'm talking to Codie | On | Automatic commentary tries to leave ongoing conversations alone; Chatty mode always gives way |
+| Screen-change check interval | 3 seconds | 1–30 seconds; changes local scene detection, not the independent game-context refresh interval |
+| Minimum interval between comments | 60 seconds | 15–600 seconds; increase it for fewer remarks; Chatty mode behaves differently |
+| Scene change needed | 12 | 1–64; higher requires a larger visual change; this is not a percentage |
+| Hotkey | Ctrl+Alt+G | Choose another combination if needed; automatic saving reports if another program is using it |
+| Add a game by its program file | — | Add an executable name and game name manually |
 
----
+Start with the defaults. For a quieter companion, increase the commentary interval first. Try Chatty mode if you want more conversation.
 
-## 7. Game background, on-screen names and guide tips
+## 7. Understand the status
 
-**Game background**: for each game on your list, Codie Game Buddy looks up a short background (world, story, characters) by the game's name, so Codie can talk about the game itself.
+The tray icon's shape and corner dot convey different information: current activity and device connection. Older versions used a simple colored square.
 
-- With the language set to English it uses English Wikipedia; with 简体中文 it tries Moegirlpedia first, then Chinese Wikipedia.
-- A newly added game gets its background from its second comment on.
-- What it finds is kept on your computer, so it isn't looked up again.
-- The more exact the game's name, the better the chance of finding it.
-
-**On-screen names**: when the background lists the game's characters and places, Codie Game Buddy also reads the text on screen with Windows' built-in text recognition (OCR) and tells Codie who or what the names on screen are.
-
-- Windows needs text recognition for the app's language. Windows usually has it for its own display language. If Codie Game Buddy uses a different language from Windows, add that language under Windows "**Settings → Time & language → Language & region**".
-- Without it, commentary works as usual; it just can't recognize names on screen.
-
-When talking about the game's background, Codie tries to say only what it is sure of and to avoid spoiling plot twists and the ending.
-
-**Guide tips**: Codie Game Buddy also looks for the game's guide wiki. When a name from that wiki is on screen (a boss, unit, weapon, hero, card or relic), Codie may pass on a short tip from its page: how to deal with that boss, what counters that unit, how that card works best.
-
-- With 简体中文 it uses the game's wiki on bilibili BWIKI; with English, the game's Fandom or wiki.gg wiki.
-- Each game on the list shows where its tips come from. If it says no guide wiki was found, paste the address of any page of the game's wiki into the field under the game and click "**Save**".
-- Each game also has a type (action, strategy, role-playing, shooter, MOBA, card or other) that decides what kind of tip Codie gives. "Automatic" takes it from the game's background; pick another if it is wrong.
-- Tips need the on-screen names, so they need text recognition (above). A game without a wiki gets no tips, and Codie never makes tips up.
-- The same page's tip is given at most once every 5 minutes; the first time a wiki is found, reading its page list takes up to about a minute.
-- Turn it off with "**Guide tips**" in the settings.
-
----
-
-## 8. Privacy
-
-| What | Where it goes |
+| Indicator | Meaning |
 |---|---|
-| Checking the screen for changes | Stays on your computer; nothing is sent |
-| The game screenshot for a comment | Sent to your Codie, which (with its cloud service) looks at it and speaks |
-| Codie's comments on your game | Not kept in Codie's chat history or memory, so they don't fill up your conversations with Codie |
-| Game background lookup | Only the **game's name** is sent to Wikipedia or Moegirlpedia; the result is kept on your computer |
-| On-screen text recognition | Done on your computer; the screen text is not sent. Only the page names of recognized characters or places are sent to the wiki to look them up |
-| Guide tips | The **game's name** is sent to bilibili BWIKI, Fandom or wiki.gg to find its wiki; then only the page names of names recognized on screen are sent to that wiki. Results are kept on your computer |
+| Controller with sound waves | Capturing, analyzing, generating, or playing commentary |
+| Resting moon | Paused, waiting for a game, waiting for a scene change, or waiting for the commentary interval |
+| Green corner dot | Device ready; does not mean speech is currently playing |
+| Yellow corner dot | Pairing or authorization needs attention |
+| Gray corner dot | Connecting or device offline |
 
-Codie and the computer talk in plaintext on the LAN. Use it only on trusted networks like home or office, not on public Wi-Fi.
+Hover over the tray icon or check the top of Settings for details such as capturing, analyzing, generating or playing, waiting for the next comment, or waiting for a scene change.
 
----
+**Generating or playing** covers both generation and device playback. It does not confirm that audio has started. **Last error** retains the latest failure message to help with troubleshooting.
 
-## 9. Update and uninstall
+The tray menu also provides **Settings…**, **Check for updates**, and **Quit**.
 
-### 9.1 Update
+## 8. Background information and guide tips
 
-Codie Game Buddy updates itself. About 15 seconds after it starts, and every 6 hours after that, it checks for a new version and downloads it in the background. When the download is done, a Windows notification says the new version is ready. Then:
+### 8.1 Game background
 
-1. Right-click the tray icon.
-2. Click "**Restart to update to …**". The app closes, installs the new version and opens again.
+The app uses the game's name to look up brief background information about its world, story, and characters, then caches it on your computer. Simplified Chinese searches prefer Moegirlpedia with Wikipedia as a fallback; English and Japanese settings currently use English Wikipedia.
 
-Nothing is installed until you click it, so an update never interrupts you. To check right away, click "**Check for updates**" in the tray menu; it tells you if you are already up to date.
+Lookups run asynchronously, so material may not be ready immediately after you add a game. An accurate game name improves the match. The model is instructed to avoid spoilers and unsupported claims, but can still misread or misunderstand information.
 
-> 💡 If the menu says "**Sign in to check for updates…**", click it and sign in on the page that opens. Tick "remember me" so you don't have to sign in again.
+### 8.2 Guide tips
 
-You can also update by hand: double-click the new version's installer; there's no need to uninstall the old one first. Your settings, game list and pairing are kept.
+Chinese lookups normally seek a bilibili BWIKI; English and Japanese lookups seek Fandom or wiki.gg. The app tries to recognize names such as bosses, units, or cards on screen, retrieve the relevant pages, and offer a brief tip.
 
-### 9.2 Uninstall
+This generally requires Guide tips to be enabled, a usable wiki to be found, its material to be ready, and a name on screen to be recognized. Ordinary commentary can continue when those conditions are not met.
 
-In Windows "**Settings → Apps → Installed apps**", find **Codie Game Buddy** and click "**Uninstall**".
+Windows needs text-recognition support for the relevant language. If it is missing, add the language and its OCR component through Windows language settings. Unreachable sites or unsupported page layouts can also prevent lookups.
 
-> 💡 When installing, updating or uninstalling, if it says "**Codie Game Buddy is running**", click "**OK**" and the installer closes it for you.
+## 9. How images and data are used
 
-After uninstalling, your settings stay on the computer in case you reinstall. To remove everything:
-
-- Settings and game list: delete the `%APPDATA%\codie-game-buddy` folder (paste that into File Explorer's address bar to open it).
-- Pairing info: kept in the `.codie` folder in your user directory. The Codie plugin for Claude Code / Codex uses that folder too; delete it only if you use none of them any more.
-
----
-
-## 10. Troubleshooting
-
-| Problem | What to do |
+| Data or action | How it is used |
 |---|---|
-| Installing shows "Windows protected your PC" | Click "More info", then "Run anyway" |
-| Scanning finds no Codie | Make sure Codie is on and on the same Wi-Fi as the computer, and the firewall allows Codie Game Buddy. With "AP isolation" on in the router, or on a guest network, devices can't see each other; switch to the main network |
-| The tray stays grey: "Codie is offline" | As above; if all of that is fine, open Settings and pair again |
-| The tray is yellow | Open Settings and pair under "Codie device" (see 3.1) |
-| Codie never says anything while I play | Check in turn: "Commentary" is checked in the tray menu; the game is on the game list and saved; the game window is in front; the scene has clearly changed and the waiting time has passed since the last comment. Codie also stays quiet while you're chatting with it, or while its screen is off or on standby |
-| What Codie says doesn't match the game, or it can't see anything | The game may run in exclusive full-screen mode, which captures as black. Switch the game to borderless window or windowed mode |
-| My game isn't in the drop-down list | Start the game, then click "Refresh"; if it's still missing, add it by its program file under "Advanced options" |
-| The hotkey does nothing | Another program may be using it. Pick another hotkey under "Advanced options"; saving tells you whether it worked |
-| Codie never talks about the game's background | Give the game its proper title (remove it and add it again under "Advanced options"); make sure the computer is online; a new game gets its background from its second comment on |
-| Names on screen aren't recognized | Add Codie Game Buddy's language in Windows (see section 7) |
-| Codie never gives guide tips | Check that "Guide tips" is on in the settings; check that the game shows where its tips come from, and if no wiki was found, paste the game's wiki address under it; a name from the wiki must be on screen (such as a boss's name on its health bar), and text recognition must work (see section 7) |
-| Installing, updating or uninstalling says it's running | Click "OK" |
+| Scene-change detection | Calculated locally; each check does not itself upload an image |
+| Screenshot for a comment | Sent to Codie for processing by the device and its model service |
+| Image context for voice conversations | Independently refreshed while commentary is enabled and an enabled game is in front; images may be sent even when no automatic comment is being spoken |
+| Hotkey screenshot | May capture the current foreground window even if it is not in the game list; check its contents before pressing |
+| Background search | Sends the game name and related query information to the relevant encyclopedia; results are cached locally |
+| OCR and article lookup | Text recognition runs locally; matched article or page names may be sent to external sites for lookups |
+| Automatic commentary records | Commentary requests do not write to the device's chat history, memory, or diary; the app temporarily holds recent remarks to reduce repetition and clears them on exit |
+| Voice conversations you initiate | Follow Codie's own conversation flow, rather than the automatic commentary request's no-retention setting |
+
+Turning off commentary stops ongoing game-context refreshes. The hotkey can still request a screenshot. To stop using the app completely, choose Quit from the tray.
+
+Communication between the computer and Codie uses unencrypted HTTP / WebSocket on the local network. Use a trusted network and consider whether the game or hotkey target contains private information.
+
+## 10. Update and uninstall
+
+### 10.1 Update
+
+The installed app normally checks for updates about 15 seconds after launch and every 6 hours thereafter. You can also choose **Check for updates** from the tray menu.
+
+After a new version downloads, choose **Restart to update…** to install it. If sign-in is required, open the update sign-in window and use an account with download access. Updates depend on network access and the availability of the update feed.
+
+You can also run a newer installer over the existing installation, usually without uninstalling first. An app launched from source may not have automatic updates configured; use the installed build to check update behavior.
+
+### 10.2 Uninstall and retained settings
+
+Open Windows **Settings → Apps → Installed apps**, find **Codie Game Buddy**, and uninstall it. Settings may remain for a later installation.
+
+The default settings folder is `%APPDATA%\codie-game-buddy`. Pairing information is shared in `.codie` under your user directory. Claude Code / Codex plugins and other Codie apps may depend on it, so do not delete the entire shared folder just to reset Game Buddy.
+
+## 11. Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| No window appears after launch | Find the tray icon and double-click it or choose Settings…; launching again also opens the existing instance's Settings |
+| Scan cannot find Codie | Check device power, local connectivity, firewall rules, guest Wi-Fi restrictions, and router AP isolation |
+| Firmware too old or device not signed in | Update Codie to 1.6.0 or later, sign in on the device, and pair again |
+| Paired but offline | Check the device and network; pair again inside Game Buddy if necessary |
+| Game missing from the dropdown | Start it and refresh; if still missing, manually add the actual game process's `.exe` name |
+| No automatic commentary | Check the main switch, game switch, saved settings, foreground window, interval, and scene-change conditions; read the status and Last error |
+| Waiting for a scene change | The current change is below the threshold; continue playing or request a comment with the hotkey |
+| Capture fails or the image is black | Use borderless window or windowed mode; make sure the target is not minimized or protected content |
+| Hotkey does nothing | Choose another combination and save; check for a conflict or cancellation after switching windows |
+| Hotkey acknowledged, but no immediate speech | The notification confirms receipt only; the request may be waiting for an earlier turn, generation, or the device |
+| Number reading is enabled but does not run | Turn Fast commentary off to allow the separate number-reading request |
+| No guide tips | Check the switch, wiki source, network, and OCR support; a recognizable matching name needs to be visible |
+| The answer lags behind the game | Capture, upload, generation, and playback all take time; this is not suitable for frame-by-frame tactical instructions |
+| Repeated or inaccurate remarks | Adjust the interval, game name, type, and character description; avoiding repetition relies on the model and is not guaranteed |
+| Commentary continues after closing Settings | Closing Settings does not quit; turn off Commentary in the tray or choose Quit |
+| Update check fails | Use the installed app, check access to the update feed, and complete any required sign-in |
