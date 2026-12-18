@@ -1,6 +1,6 @@
 {
   "name": "codie-game-buddy",
-  "version": "0.1.17",
+  "version": "0.1.22",
   "private": true,
   "description": "Codie keeps you company while you play: it watches your game and comments on it",
   "type": "module",
@@ -27,7 +27,7 @@
     "files": [
       "package.json",
       "src/**/*",
-      "!node_modules/codie-host/{docs,spike,test}${/*}"
+      "!node_modules/codie-host/{docs,spike,test,.superpowers}${/*}"
     ],
     "win": {
       "target": "nsis",

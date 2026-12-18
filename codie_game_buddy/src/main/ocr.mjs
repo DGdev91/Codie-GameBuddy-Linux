@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 export const OCR_TIMEOUT_MS = 3_000;
 const SCRIPT = fileURLToPath(new URL('./ocr-helper.ps1', import.meta.url));
-const LANGUAGE = { 'zh-CN': 'zh-Hans-CN', en: 'en-US' };
+const LANGUAGE = { 'zh-CN': 'zh-Hans-CN', en: 'en-US', ja: 'ja-JP' };
 
 export function createOcr({ spawn = nodeSpawn, platform = process.platform, timeoutMs = OCR_TIMEOUT_MS, log = () => {} } = {}) {
   const pending = new Map();

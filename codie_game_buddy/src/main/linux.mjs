@@ -202,7 +202,7 @@ export async function thumbnail(size) {
 // ---- OCR, by Tesseract --------------------------------------------------
 // Same contract as ocr.mjs: read() never fails, [] on any trouble.
 
-const TESSERACT_LANGUAGE = { 'zh-CN': 'chi_sim', en: 'eng' };
+const TESSERACT_LANGUAGE = { 'zh-CN': 'chi_sim', ja: 'jpn', en: 'eng' };
 
 export function createOcr({ timeoutMs = 3000, log = () => {} } = {}) {
   const reported = new Set();

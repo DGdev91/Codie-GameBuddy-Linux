@@ -7,6 +7,25 @@ const GAME = { id: 7, path: 'C:\\Games\\game.exe', owner: 'Game', title: 'Game -
 const BROWSER = { id: 8, path: 'C:\\Apps\\chrome.exe', owner: 'Chrome', title: 'Bank' };
 const BIG = (1n << 20n) - 1n; // 20 bits from 0n
 
+test('a window without an executable path supports commentary and remembered remarks', async () => {
+  const { c, state, settings } = setup({ win: { ...GAME, path: '' } });
+  settings.allowList = [{ name: 'Window Game', windowTarget: { title: GAME.title } }];
+  state.outcome = { ok: true, turn: { assistant_text: 'Keep going!' } };
+  assert.equal(await c.tick(), 'sent');
+  state.clock += 60001;
+  state.hash = BIG;
+  assert.equal(await c.tick(), 'sent');
+  assert.match(state.sent[1].text, /Keep going!/);
+});
+
+test('a bound window changing its title during capture never sends the new page', async () => {
+  const { c, state, settings } = setup();
+  settings.allowList[0].windowTarget = { title: GAME.title };
+  state.onCapture = () => { state.win = { ...GAME, title: 'Private tab' }; };
+  assert.equal(await c.tick(), 'window-changed');
+  assert.equal(state.sent.length, 0);
+});
+
 function setup({ win = GAME, hash = 0n, outcome = { ok: true } } = {}) {
   const state = {
     win, hash, outcome, outcomes: [], locale: 'en', info: null, infoAsked: [], lines: [], ocrCalls: [], onScreen: [], described: [],

@@ -1,4 +1,22 @@
 {
+  "windows.intro": "Can't find your game? Choose its window and check the capture before adding it.",
+  "windows.choose": "Choose game window",
+  "windows.current": "Bind current window in 5s",
+  "windows.cancel": "Cancel",
+  "windows.heading": "Choose a game window",
+  "windows.name": "Game name",
+  "windows.confirm": "Add this window",
+  "windows.binding-hint": "Only this window title is matched. If its title changes, select it again. Previews stay on this computer.",
+  "windows.pick-hint": "Select a thumbnail to check a fresh capture. Minimized windows may need to be restored.",
+  "windows.confirm-hint": "Check the image, enter the game's name, then add this window. Changes save automatically.",
+  "windows.loading": "Finding and capturing windows…",
+  "windows.empty": "No windows found. Open your game in windowed or borderless mode, then refresh.",
+  "windows.missing": "This window closed or changed. Refresh and select it again.",
+  "windows.capture": "Unable to capture this window. Try Bind current window in 5s and switch to the game. Restore it or use windowed / borderless mode if it still fails.",
+  "windows.expired": "The preview expired. Select the window again for a fresh capture.",
+  "windows.ambiguous": "Several windows have the same title. Close the duplicates or change the title, then select again.",
+  "windows.failed": "Unable to read the window. Refresh and try again.",
+  "windows.countdown": "Switch to your game now. Capturing the foreground window in {seconds}s…",
   "state.connecting": "Connecting to codie-host…",
   "state.pending": "Pair your Codie in Settings to finish setup",
   "state.not-paired": "No Codie paired: open Settings to pair one",
@@ -121,5 +139,9 @@
   "commentary.save-to-history": "Save comments in chat history",
   "commentary.save-to-history-hint": "Off by default. On, each comment stays in your chat with Codie (the screenshot and the request with it), so you can talk about it afterwards; it does not update memory or the diary.",
   "commentary.fast-mode-hint": "On by default: one model request per comment, skipping Read the numbers first and exact resource amounts. Turn off to use each game’s number-reading setting.",
-  "activity.window-changed": "Foreground window changed; hotkey request cancelled"
+  "activity.window-changed": "Foreground window changed; hotkey request cancelled",
+  "save.auto": "Changes save automatically.",
+  "save.saving": "Saving…",
+  "save.retry": "Retry saving",
+  "save.discard": "Settings could not be saved. Close and discard the unsaved changes?"
 }

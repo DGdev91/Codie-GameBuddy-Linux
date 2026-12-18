@@ -1,4 +1,22 @@
 {
+  "windows.intro": "找不到游戏？直接选择游戏窗口，确认捕获画面后添加。",
+  "windows.choose": "选择游戏窗口",
+  "windows.current": "5 秒后绑定当前窗口",
+  "windows.cancel": "取消",
+  "windows.heading": "选择游戏窗口",
+  "windows.name": "游戏名称",
+  "windows.confirm": "添加这个窗口",
+  "windows.binding-hint": "按此窗口标题匹配；标题变化后需重新选择。预览仅保留在本机。",
+  "windows.pick-hint": "点击缩略图查看实时捕获画面。最小化的窗口可能需要先恢复。",
+  "windows.confirm-hint": "确认画面正确，填写游戏名称，然后添加。设置会自动保存。",
+  "windows.loading": "正在查找并捕获窗口…",
+  "windows.empty": "未找到窗口。请打开游戏，使用窗口化或无边框模式后刷新。",
+  "windows.missing": "窗口已关闭或发生变化，请刷新后重新选择。",
+  "windows.capture": "无法捕获此窗口。请使用「5 秒后绑定当前窗口」并切换到游戏；仍失败时，请恢复窗口或切换为窗口化、无边框模式。",
+  "windows.expired": "预览已过期，请重新选择窗口获取最新画面。",
+  "windows.ambiguous": "多个窗口标题相同，请关闭重复窗口或更改标题后重新选择。",
+  "windows.failed": "无法读取窗口，请刷新后重试。",
+  "windows.countdown": "现在切换到游戏窗口，{seconds} 秒后捕获当前窗口…",
   "state.connecting": "正在连接 codie-host…",
   "state.pending": "在设置里配对 Codie 即可完成设置",
   "state.not-paired": "还没有配对 Codie：打开设置进行配对",
@@ -121,5 +139,9 @@
   "commentary.save-to-history": "解说保存到聊天记录",
   "commentary.save-to-history-hint": "默认关闭。开启后每条解说（连同截图和请求）会留在你与 Codie 的聊天记录里，之后可以接着聊；不会更新记忆或日记。",
   "commentary.fast-mode-hint": "默认开启：每句只请求一次模型，跳过“先读数字”，不报精确资源数量。关闭后才会按各游戏的设置先读数字。",
-  "activity.window-changed": "前台窗口已切换，已取消这次快捷键请求"
+  "activity.window-changed": "前台窗口已切换，已取消这次快捷键请求",
+  "save.auto": "设置会自动保存。",
+  "save.saving": "正在保存…",
+  "save.retry": "重试保存",
+  "save.discard": "设置未能保存。是否关闭并放弃尚未保存的修改？"
 }

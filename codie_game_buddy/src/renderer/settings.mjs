@@ -1,6 +1,8 @@
 import { GENRES, countersByGenre } from '../shared/genres.mjs';
 import { pairText } from '../shared/pair-text.mjs';
 import { translator } from '../shared/translate.mjs';
+import { createAutosave } from '../shared/autosave.mjs';
+import { setupWindowPicker } from './window-picker.mjs';
 
 // The settings page: talks to the main process only through window.buddy.
 const $ = id => document.getElementById(id);
@@ -21,6 +23,9 @@ let guidePoll = null;
 let pairingId = null;
 let savedHotkey = '';
 let t = translator({});
+const messages = new Map();
+let currentStrings = null;
+const autosave = createAutosave({ save, onPending: () => saveStatus(t('save.saving')) });
 
 const text = (el, value) => { el.textContent = value; };
 const seconds = ms => String(Math.round(ms / 1000));
@@ -28,11 +33,21 @@ const millis = id => Number($(id).value) * 1000;
 
 // `strings`: the message table of the UI language, sent by the main process.
 function localize(strings) {
+  if (currentStrings?.['language.system'] === strings['language.system']) return false;
+  currentStrings = strings;
   t = translator(strings);
   for (const el of document.querySelectorAll('[data-i18n]')) text(el, t(el.dataset.i18n));
   for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
   renderGames();
   renderHint();
+  for (const [id, render] of messages) text($(id), render(t));
+  return true;
+}
+
+// Keep dynamic messages translatable without rerunning a scan or pairing.
+function message(id, render) {
+  messages.set(id, render);
+  text($(id), render(t));
 }
 
 // The basic options only name the hotkey; changing it is an advanced option.
@@ -60,13 +75,15 @@ function showState({ state, stateText, errorText = '' }) {
 // `error`: the save did not happen as asked.
 function saveStatus(value, error = false) {
   $('save-status').dataset.kind = error ? 'error' : '';
+  $('save').hidden = !error;
   text($('save-status'), value);
 }
 
-function button(label, onClick) {
+function button(key, onClick) {
   const b = document.createElement('button');
   b.type = 'button';
-  text(b, label);
+  b.dataset.i18n = key;
+  text(b, t(key));
   b.addEventListener('click', onClick);
   return b;
 }
@@ -80,10 +97,11 @@ function option(value, label) {
 
 // The game with `patch` applied; an unset genre, wiki address or character is
 // left out.
-function updateGame(i, patch) {
+function updateGame(i, patch, immediate = false) {
   games = games.map((g, j) => (j === i
     ? Object.fromEntries(Object.entries({ ...g, ...patch }).filter(([, v]) => v !== undefined && v !== ''))
     : g));
+  autosave.schedule(immediate);
 }
 
 // "Automatic" names the genre the game's background gave, once it is known.
@@ -107,7 +125,7 @@ function genreField(g, i) {
   select.replaceChildren(option(AUTO_GENRE, autoGenreLabel(guideStatus[i])), ...GENRES.map(genre => option(genre, t(`genre.${genre}`))));
   select.value = g.genre ?? AUTO_GENRE;
   select.addEventListener('change', () => {
-    updateGame(i, { genre: select.value === AUTO_GENRE ? undefined : select.value });
+    updateGame(i, { genre: select.value === AUTO_GENRE ? undefined : select.value }, true);
     renderGames(); // the counters switch follows the type
   });
   label.append(caption, select);
@@ -121,10 +139,10 @@ function wikiField(g, i) {
   input.maxLength = MAX_WIKI_URL;
   input.placeholder = t('games.wiki-placeholder');
   input.value = g.guideWiki ?? '';
-  input.addEventListener('change', () => {
-    updateGame(i, { guideWiki: input.value.trim() || undefined });
-    refreshGuides();
+  input.addEventListener('input', event => {
+    if (!event.isComposing) updateGame(i, { guideWiki: input.value.trim() || undefined });
   });
+  input.addEventListener('change', () => refreshGuides());
   return input;
 }
 
@@ -150,9 +168,9 @@ function personaField(g, i) {
     text(count, t('games.persona-count', { count: length, suggested: SUGGESTED_PERSONA }));
     count.classList.toggle('over', length > SUGGESTED_PERSONA);
   };
-  input.addEventListener('input', showCount);
-  input.addEventListener('change', () => {
-    updateGame(i, { persona: input.value.trim() || undefined });
+  input.addEventListener('input', event => {
+    showCount();
+    if (!event.isComposing) updateGame(i, { persona: input.value.trim() || undefined });
     showState();
   });
   showState();
@@ -173,7 +191,7 @@ function countersField(g, i) {
   const input = document.createElement('input');
   input.type = 'checkbox';
   input.checked = g.readCounters ?? byGenre;
-  input.addEventListener('change', () => updateGame(i, { readCounters: input.checked === byGenre ? undefined : input.checked }));
+  input.addEventListener('change', () => updateGame(i, { readCounters: input.checked === byGenre ? undefined : input.checked }, true));
   const track = document.createElement('span');
   track.className = 'track';
   const caption = document.createElement('span');
@@ -185,9 +203,10 @@ function countersField(g, i) {
 // Switches game `i` on and the other games of its program off: a program
 // shows one game at a time.
 function activate(i) {
-  const exe = games[i].process.toLowerCase();
+  if (games[i].windowTarget) { updateGame(i, { off: undefined }); return; }
+  const exe = games[i].process?.toLowerCase();
   games = games.map((g, j) => {
-    if (g.process.toLowerCase() !== exe) return g;
+    if (g.windowTarget || g.process?.toLowerCase() !== exe) return g;
     const { off: _, ...on } = g;
     return j === i ? on : { ...on, off: true };
   });
@@ -205,6 +224,7 @@ function onSwitch(g, i) {
     if (input.checked) activate(i);
     else updateGame(i, { off: true });
     renderGames();
+    autosave.schedule(true);
   });
   const track = document.createElement('span');
   track.className = 'track';
@@ -213,11 +233,12 @@ function onSwitch(g, i) {
 }
 
 function gameRow(g, i) {
-  const item = li(`${g.name} (${g.process})`, button(t('games.remove'), () => {
+  const item = li(`${g.name} (${g.windowTarget?.title ?? g.process})`, button('games.remove', () => {
     games = games.filter((_, j) => j !== i);
     guideStatus = guideStatus.filter((_, j) => j !== i);
     renderGames();
     refreshGuides();
+    autosave.schedule(true);
   }));
   item.classList.add('game');
   item.classList.toggle('off', Boolean(g.off));
@@ -265,12 +286,13 @@ async function refreshGuides(polls = GUIDE_POLLS) {
 // A game added to a program that already has games becomes the one commented
 // on; the others stay on the list, switched off.
 function addGame(process, name) {
-  const same = g => g.process.toLowerCase() === process.toLowerCase() && g.name.toLowerCase() === name.toLowerCase();
+  const same = g => !g.windowTarget && g.process?.toLowerCase() === process.toLowerCase() && g.name.toLowerCase() === name.toLowerCase();
   if (!process || !name || games.some(same)) return;
   games = [...games, { process, name }];
   activate(games.length - 1);
   renderGames();
   refreshGuides();
+  autosave.schedule(true);
 }
 
 function show({ settings, errors = [], state, stateText, errorText, strings }) {
@@ -291,7 +313,7 @@ function show({ settings, errors = [], state, stateText, errorText, strings }) {
   localize(strings);
   refreshGuides();
   showState({ state, stateText, errorText });
-  saveStatus(errors.length ? t('save.invalid-file', { fields: errors.join(', ') }) : '', errors.length > 0);
+  saveStatus(errors.length ? t('save.invalid-file', { fields: errors.join(', ') }) : t('save.auto'), errors.length > 0);
   if (errors.length) openAdvanced();
 }
 
@@ -305,7 +327,7 @@ async function refreshRunning() {
   }));
 }
 
-async function save() {
+async function save(isCurrent = () => true) {
   let r;
   try {
     r = await api.saveSettings({
@@ -323,44 +345,46 @@ async function save() {
       allowList: games,
     });
   } catch (e) {
-    saveStatus(t('save.failed', { error: e?.message ?? e }), true);
-    return;
+    if (isCurrent()) saveStatus(t('save.failed', { error: e?.message ?? e }), true);
+    return false;
   }
+  if (!isCurrent()) return r.saved;
   if (r.saved) savedHotkey = r.settings.hotkey;
-  localize(r.strings);
-  if (r.saved) refreshGuides(); // a new language looks the guides up in it
+  const languageChanged = localize(r.strings);
+  renderHint();
+  if (r.saved && languageChanged) refreshGuides(); // a new language looks the guides up in it
   if (r.saveError) saveStatus(t('save.failed', { error: r.saveError }), true);
   else if (!r.saved) saveStatus(t('save.invalid', { fields: r.errors.join(', ') }), true);
   else if (r.hotkeyError) saveStatus(t('save.done-hotkey-error', { error: r.hotkeyError }), true);
   else saveStatus(t('save.done'));
   if ((!r.saved && !r.saveError) || r.hotkeyError) openAdvanced();
+  return Boolean(r.saved);
 }
 
 // The device list comes merged from codie-host: found devices first, then
 // paired ones the scan missed.
 async function scan() {
-  text($('pair-status'), t('device.scanning'));
+  message('pair-status', t => t('device.scanning'));
   const r = await api.listDevices();
-  if (r.error) { text($('pair-status'), pairText(t, r)); return; }
+  if (r.error) { message('pair-status', t => pairText(t, r)); return; }
   $('devices').replaceChildren(...r.map(d => (d.found
-    ? li(d.host, button(t('device.pair'), () => begin(d.deviceId)))
+    ? li(d.host, button('device.pair', () => begin(d.deviceId)))
     : li(d.host))));
-  text($('pair-status'), r.length ? '' : t('device.none'));
+  message('pair-status', t => r.length ? '' : t('device.none'));
 }
 
 async function begin(id) {
   const r = await api.pairBegin(id);
-  text($('pair-status'), pairText(t, r));
+  message('pair-status', t => pairText(t, r));
   if (r.ok) { pairingId = id; $('pairing').hidden = false; $('code').value = ''; $('code').focus(); }
 }
 
 async function confirm() {
   const code = $('code').value.trim();
-  if (!/^\d{6}$/.test(code)) { text($('pair-status'), t('pair.code-format')); return; }
-  text($('pair-status'), t('device.pairing'));
+  if (!/^\d{6}$/.test(code)) { message('pair-status', t => t('pair.code-format')); return; }
+  message('pair-status', t => t('device.pairing'));
   const r = await api.pairConfirm(pairingId, code);
-  const said = pairText(t, r);
-  text($('pair-status'), r.toolsReady ? t('device.ready', { message: said }) : said);
+  message('pair-status', t => r.toolsReady ? t('device.ready', { message: pairText(t, r) }) : pairText(t, r));
   if (r.ok || r.toolsReady) { pairingId = null; $('pairing').hidden = true; }
 }
 
@@ -368,10 +392,24 @@ async function cancel() {
   if (pairingId) await api.pairCancel(pairingId);
   pairingId = null;
   $('pairing').hidden = true;
-  text($('pair-status'), t('device.pair-cancelled'));
+  message('pair-status', t => t('device.pair-cancelled'));
 }
 
-$('save').addEventListener('click', save);
+for (const id of ['enabled', 'chatty', 'fast-mode', 'guide-tips', 'avoid-interrupting', 'sample', 'cooldown', 'threshold', 'hotkey', 'language']) {
+  const element = $(id);
+  const immediate = element.matches('select, input[type="checkbox"]');
+  element.addEventListener(immediate ? 'change' : 'input', event => {
+    if (!event.isComposing) autosave.schedule(immediate);
+  });
+  if (!immediate) element.addEventListener('change', () => { void autosave.flush(); });
+}
+api.onBeforeClose(async () => {
+  picker.cancelCountdown();
+  const saved = await autosave.flush();
+  api.closeReady(saved || window.confirm(t('save.discard')));
+});
+
+$('save').addEventListener('click', () => autosave.schedule(true));
 $('manual-add').addEventListener('click', () => {
   addGame($('manual-process').value.trim(), $('manual-name').value.trim());
   $('manual-process').value = '';
@@ -396,5 +434,14 @@ api.onSettings(changed => {
   }
 });
 
+const picker = setupWindowPicker({ api, t: key => t(key), message, addGame: game => {
+  const same = g => JSON.stringify(g.windowTarget) === JSON.stringify(game.windowTarget);
+  const index = games.findIndex(same);
+  if (index >= 0) games = games.map((g, i) => i === index ? { ...g, ...game, off: false } : g);
+  else games = [...games, game];
+  renderGames();
+  refreshGuides();
+  autosave.schedule(true);
+} });
 show(await api.getSettings());
 refreshRunning();

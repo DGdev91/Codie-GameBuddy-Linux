@@ -10,6 +10,14 @@ const labels = p => p.split('\n\n').map(b => b.split('\n')[0]);
 // The text of one block of the prompt, from its label to the next blank line.
 const block = (p, label) => p.split('\n\n').find(b => b.startsWith(`${label}:\n`)) ?? '';
 
+test('Japanese is used for commentary, resource reading and voice conversation context', () => {
+  assert.match(commentaryPrompt('Game', 'ja'), /Speak only Japanese/);
+  assert.match(commentaryPrompt('Game', 'ja'), /at most 40 Japanese characters/);
+  assert.doesNotMatch(commentaryPrompt('Game', 'ja'), /at most 15 words/);
+  assert.match(countersPrompt('ja'), /in Japanese/);
+  assert.match(conversationPrompt('Game', 'ja'), /Speak only Japanese/);
+});
+
 test('the prompt is blocks in a fixed order, each under its label', () => {
   const p = commentaryPrompt('影之刃零', 'zh-CN', BACKGROUND, [], { tip: TIP, recent: ['Go!'] });
   assert.deepEqual(labels(p), ['Situation:', 'Notes:', 'Task:', 'Rules:', 'Voice:']);

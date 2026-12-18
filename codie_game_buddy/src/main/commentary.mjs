@@ -52,6 +52,13 @@ export function createCommentary({ capture, host, lock, settings, locale = () =>
   // exempt from the toggle (spec G4).
   // `game` is the allow-list entry, or null for an unlisted window (hotkey).
   async function send(win, game, hash, fromTick) {
+    const targetStillActive = async () => {
+      if (!fromTick || !game?.windowTarget) return true;
+      const active = await capture.foreground();
+      return active?.id === win.id && active?.pid === win.pid
+        && matchAllowList(active, settings().allowList) === game;
+    };
+    if (!await targetStillActive()) { status('window-changed'); return 'window-changed'; }
     currentGame = game?.name ?? (win.title || win.owner || '');
     status('capturing');
     const startedAt = now();
@@ -68,6 +75,7 @@ export function createCommentary({ capture, host, lock, settings, locale = () =>
     // The capture and OCR take a while: drop the frame if the user turned
     // Commentary off or quit meanwhile.
     if (stopped || (fromTick && !settings().commentaryEnabled)) return 'skip';
+    if (!await targetStillActive()) { status('window-changed'); return 'window-changed'; }
     // Commentary leaves a conversation alone unless the user allows it, and
     // chatty mode always does, or the user could not get a word in; the
     // hotkey is the user asking, so it always may interrupt.
